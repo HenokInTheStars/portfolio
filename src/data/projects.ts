@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     built:
       'A five-page dashboard built from 586 measured fire tests from 5 NASA space experiments, NASA technical reports and a peer-reviewed study: a reproducible Python data pipeline, three scikit-learn models (flame survival, flame-spread speed, droplet burning rate), hand-written SVG charts, a d3 globe, a habitat "stress test", and an AI research assistant docked on every page. Built with Melat Taye (OrbitAI Lab) for the NASA Space Apps Challenge 2026.',
     decision:
-      'No value is invented: ambiguous source values stay empty with the reason noted, and the pipeline regenerates every file byte for byte. The assistant answers only from 575 retrieved passages with numbered citations, and an automatic evaluation caught and fixed a real error: a wrong answer with a citation.',
+      'Ambiguous source values stay empty, with the reason noted, and the pipeline regenerates every file byte for byte. The assistant answers only from 575 retrieved passages with numbered citations. An automated test caught a wrong answer that still carried a citation, and we fixed it.',
     results:
       'The flame-survival model is right 83% of the time on tests it never saw and caught 9 of 9 flame-outs. Flames on the space station kept burning down to 16.8% oxygen, against a modelled Earth cut-off near 18.5%, and 7 of 26 spacecraft materials would burn in the 34%-oxygen air planned for future habitats. The assistant answers in 1–3 s and passes 14–16 of 16 test questions.',
     next: 'Extend the models as new microgravity tests are published, starting with the planned FM2 lunar combustion experiment.',
@@ -130,17 +130,18 @@ export const PROJECTS: Project[] = [
     category: 'Machine learning · Streamlit app',
     cover: 'flight',
     lede: 'Estimates Ethiopian Airlines ticket prices in birr from route, cabin, timing and aircraft.',
-    stack: ['Python', 'Streamlit', 'LightGBM', 'XGBoost'],
+    stack: ['Python', 'Streamlit', 'scikit-learn', 'LightGBM', 'XGBoost'],
     metrics: [
+      { value: 0.88, decimals: 2, suffix: '', label: 'R² on held-out flights' },
+      { value: 4769, decimals: 0, suffix: ' ETB', label: 'Average error' },
       { value: 11, decimals: 0, suffix: '', label: 'Models benchmarked' },
-      { value: 18, decimals: 0, suffix: '', label: 'Engineered features' },
     ],
     problem: 'Seasonal fare swings make it hard for travellers to tell whether a price is fair or when to book.',
     built: 'A Streamlit app with controls for route, cabin class and dates that returns a fare estimate in ETB instantly.',
     decision:
-      'Benchmark 11 regression models before reaching for deep learning. LightGBM gave the best balance of accuracy and fast CPU inference for an interactive app.',
+      'Benchmark 11 regression models before reaching for deep learning. Gradient Boosting scored best and had the smallest gap between training and test scores, and it trains in under 4 seconds on a CPU.',
     results:
-      '18 engineered features, including sine and cosine encoding of dates so the model sees December and January as neighbours, served as live interactive predictions.',
+      'On 4,400 held-out flights, the best model explains 88% of price variation, with an average error of 4,769 ETB (about 18% of the mean fare).',
     next: 'Scheduled scraping to keep the training data current with real fares.',
     repo: 'https://github.com/HenokInTheStars/flight-price-prediction',
   },

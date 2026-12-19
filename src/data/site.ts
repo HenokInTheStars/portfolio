@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Henok Solomon',
   title: 'Henok Solomon · Full-stack developer',
   description:
-    'Full-stack developer in Addis Ababa building web apps with React, TypeScript and FastAPI, and adding machine learning where it actually helps.',
+    'Full-stack developer in Addis Ababa building web apps with React, TypeScript and FastAPI, some with machine learning models behind them.',
   email: 'hhhenoksolomon@gmail.com',
   github: 'https://github.com/HenokInTheStars',
   githubLabel: 'github.com/HenokInTheStars',
@@ -36,21 +36,21 @@ export const SKILLS: Skill[] = [
   {
     title: 'Frontend',
     icon: 'frontend',
-    text: 'Interfaces that load fast, respond instantly and work for everyone, keyboard and screen reader users included.',
+    text: 'React and Next.js interfaces that work by keyboard and screen reader, and keep working offline when a field team loses signal.',
     tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Accessibility'],
     proof: { label: 'EthioFoodCast', slug: 'ethiofoodcast' },
   },
   {
     title: 'Backend',
     icon: 'backend',
-    text: 'Typed APIs that reject bad data at the door and push updates to the screen in real time.',
+    text: 'FastAPI services that check every request with Pydantic before it touches the database, and push live updates over WebSockets.',
     tools: ['FastAPI', 'Python', 'Pydantic v2', 'WebSockets', 'REST'],
     proof: { label: 'Smart Front Desk API', slug: 'front-desk' },
   },
   {
     title: 'Machine learning',
     icon: 'ml',
-    text: 'Models chosen by the metric that matters to the person using them, not the one that looks best on a slide.',
+    text: 'I choose the metric by what a mistake costs the user. For the spam filter, that meant 99% precision, so real messages almost never land in spam.',
     tools: ['scikit-learn', 'pandas', 'LightGBM', 'XGBoost', 'Streamlit'],
     proof: { label: 'SMS Spam Detection', slug: 'spam-detector' },
   },
